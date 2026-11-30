@@ -220,8 +220,8 @@ input[type=text],input[type=number]{width:100%;padding:11px;border:1px solid var
 .precio-ia p{margin:4px 0 0;font-size:12.5px;color:var(--gris)}
 .precio-ia .usar{margin-top:8px;width:100%;background:var(--v800);color:#fff;border:0;border-radius:10px;padding:9px;font-size:13px;font-weight:700}
 .precio-ia .ok{margin-top:8px;font-size:12px;font-weight:700;color:var(--v600)}
-.compost-10{background:#fff;border:1px solid var(--teal200);border-radius:14px;padding:11px 12px;margin-top:10px;font-size:13px;line-height:1.45}
-.compost-10 b.big{display:block;font-size:20px;color:var(--teal);margin-top:2px}
+.compost-info{background:#fff;border:1px solid var(--teal200);border-radius:14px;padding:11px 12px;margin-top:10px;font-size:13px;line-height:1.45}
+.compost-info b.big{display:block;font-size:16px;color:var(--teal);margin:2px 0}
 
 /* Retiros */
 .resumen3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px}
@@ -307,7 +307,7 @@ select{width:100%;padding:11px;border:1px solid var(--borde);border-radius:12px;
           <div class="ejemplos">
             <button class="ej" data-ej="mandarina"><span class="em">🍊</span><span class="d b-verde">2 días</span><b>Mandarina</b><small style="color:var(--v600)">Venta Rápida</small></button>
             <button class="ej" data-ej="papaya"><span class="em">🍈</span><span class="d b-amb">1 día</span><b>Papaya</b><small style="color:var(--nar-osc)">Donar + SUNAT</small></button>
-            <button class="ej" data-ej="tomate"><span class="em">🍅</span><span class="d b-teal">0 días</span><b>Tomate picado</b><small style="color:var(--teal)">Gana por desechos</small></button>
+            <button class="ej" data-ej="tomate"><span class="em">🍅</span><span class="d b-teal">0 días</span><b>Tomate picado</b><small style="color:var(--teal)">Recojo gratis</small></button>
           </div>
         </div>
         <button class="btn btn-pri" id="analizar" hidden>🔍 Analizar con IA</button>
@@ -349,7 +349,7 @@ select{width:100%;padding:11px;border:1px solid var(--borde);border-radius:12px;
         <div class="stats">
           <div class="stat s-v"><small>Recuperados en ventas</small><b id="i-ventas"></b><span>Abonado a tu saldo (menos 3%)</span></div>
           <div class="stat s-a"><small>Donados a ollas comunes</small><b id="i-don"></b><span>Platos servidos con tu ayuda</span></div>
-          <div class="stat s-t"><small>Desechos reciclados</small><b id="i-comp"></b><span>Recojo gratis + 10% del compost</span></div>
+          <div class="stat s-t"><small>Desechos reciclados</small><b id="i-comp"></b><span>Recojo gratis en tu puesto</span></div>
           <div class="stat s-y"><small>Ahorro impuestos SUNAT</small><b id="i-sunat"></b><span>Estimado (simulado)</span></div>
         </div>
         <div class="certif">
@@ -370,10 +370,10 @@ select{width:100%;padding:11px;border:1px solid var(--borde);border-radius:12px;
       <div class="saldo-card">
         <div class="cab"><small>SALDO DISPONIBLE PARA RETIRAR</small><span class="badge">3% solo al vender</span></div>
         <div class="monto" id="saldo-grande"></div>
-        <p>Aquí se junta lo que ganas con ReCosecha: tus ventas del Marketplace (ya con el 3% de comisión descontado) y tu 10% de la ganancia del compost. Retíralo cuando quieras.</p>
+        <p>Aquí se junta lo que ganas con ReCosecha: tus ventas del Marketplace (ya con el 3% de comisión descontado). Retíralo cuando quieras.</p>
         <div class="resumen3">
           <div><small>Ventas netas</small><b id="r-ventas-netas"></b></div>
-          <div><small>Compost 10%</small><b id="r-compost"></b></div>
+          <div><small>Kg a compost</small><b id="r-compost"></b></div>
           <div><small>Ya retirado</small><b id="r-retirado"></b></div>
         </div>
         <button class="btn btn-nar" id="retirar">🏦 Retirar mi dinero</button>
@@ -385,11 +385,11 @@ select{width:100%;padding:11px;border:1px solid var(--borde);border-radius:12px;
         <button class="btn btn-borde" id="agregar-cuenta">+ Retirar a un banco, Yape/Plin o tarjeta nueva</button>
       </div>
       <div class="card premio">
-        <h2>🌱 ¡Gana por tus desechos sin moverte de tu puesto!</h2>
-        <p class="nota" style="margin-bottom:0">No pierdas tiempo ni pagues por botar tu merma. Nuestro equipo recoge gratis tus frutas y verduras picadas en tu puesto y las convierte en compost. Cuando ese compost se vende, <b>tú ganas el 10% de la ganancia</b> (aprox. S/ 0.015 por kg) y se abona en tu saldo.</p>
+        <h2>🌱 ¿Tienes merma? La recogemos gratis en tu puesto</h2>
+        <p class="nota" style="margin-bottom:0">Si lo deseas y decides darnos tus frutas o verduras que ya no sirven para vender ni donar, <b>con mucho gusto iremos a recogerlas a tu puesto del mercado</b> sin ningún costo para ti. Nosotros nos encargamos de convertirlas en compost para que no terminen en la basura.</p>
       </div>
       <div class="card">
-        <h2>Historial de movimientos y bonos</h2>
+        <h2>Historial de movimientos</h2>
         <div id="movimientos"></div>
       </div>
       <button class="reset" id="reset">Reiniciar datos de demostración</button>
@@ -445,9 +445,7 @@ select{width:100%;padding:11px;border:1px solid var(--borde);border-radius:12px;
 /* ================== CONFIGURACIÓN DEL PROTOTIPO ================== */
 const COMISION = 0.03;          // 3% solo cuando se vende
 const PLATOS_POR_KG = 4;        // supuesto del prototipo
-const GANANCIA_COMPOST_KG = 0.15; // supuesto: ganancia que genera el compost por kg de merma
-const PARTICIPACION_COMPOST = 0.10; // el comerciante gana el 10% de esa ganancia
-const BONO_COMPOST_KG = GANANCIA_COMPOST_KG * PARTICIPACION_COMPOST; // = S/ 0.015 por kg
+// El compost es un servicio de recojo gratuito: no genera pagos ni bonos al comerciante
 const RETIRO_MIN = 5;             // retiro mínimo en soles
 const BANCOS = ["BCP", "Interbank", "BBVA", "Scotiabank", "BanBif", "Banco de la Nación", "Caja Huancayo", "Caja Arequipa"];
 const TASA_IR = 0.295;          // tasa de referencia para el ahorro estimado
@@ -463,7 +461,7 @@ const OLLAS = [
 ];
 // Entregas previas del resto de la red (simulado) para que los totales se vean como en la maqueta
 const RED_BASE = { ollas: 12, kg: 311 };
-const KEY = "recosecha_demo_v3";
+const KEY = "recosecha_demo_v4"; // v4: se quitó el 10% del compost (borra datos guardados de la versión anterior)
 
 const EJEMPLOS = {
   mandarina: { kg: 30, r: { es_alimento: true, producto: "Mandarina", estado_visible: "Cáscara firme y brillante, color uniforme, sin golpes visibles.", dias_utiles: 2, destino: "venta", confianza: "alta", motivo: "Está en buen estado y le quedan 2 días: conviene venderla hoy a precio de oferta.", precaucion: "Presiona algunas al azar para confirmar que siguen firmes.", precio_referencia_kg: 1.6, precio_sugerido_kg: 1.1, precio_min_kg: 0.95, precio_max_kg: 1.25, motivo_precio: "Buen estado pero solo 2 días útiles: un 30% de descuento la vuelve atractiva para juguerías hoy mismo." } },
@@ -480,7 +478,7 @@ function semilla() {
       { id: "L001", producto: "Mandarina", kg: 30, precio: 0.8, precioNormal: 1.6, destino: "venta", estado: "disponible", dias: 2, propio: true, puesto: "Puesto 214", vendedor: "Walther", fecha: ahora - 1 * H },
       { id: "L005", producto: "Limón Sutil", kg: 12, precio: 1.5, precioNormal: 2.7, destino: "venta", estado: "disponible", dias: 2, propio: false, puesto: "Puesto 131", vendedor: "Santiago", fecha: ahora - 2 * H },
       { id: "L006", producto: "Cebolla Roja", kg: 60, precio: 1.1, precioNormal: 1.85, destino: "venta", estado: "disponible", dias: 3, propio: false, puesto: "Puesto 302", vendedor: "Elías Rojas", fecha: ahora - 2.5 * H },
-      { id: "L004", producto: "Tomate picado", kg: 50, destino: "compost", estado: "recogido", dias: 0, bono: 0.75, propio: true, puesto: "Puesto 214", vendedor: "Walther", fecha: ahora - 3 * H },
+      { id: "L004", producto: "Tomate picado", kg: 50, destino: "compost", estado: "recogido", dias: 0, propio: true, puesto: "Puesto 214", vendedor: "Walther", fecha: ahora - 3 * H },
       { id: "L003", producto: "Papaya Madura", kg: 18, destino: "donacion", estado: "donado", dias: 1, olla: "Olla Común Las Flores", valorRef: 2, propio: true, puesto: "Puesto 214", vendedor: "Walther", fecha: ahora - 5 * H },
       { id: "L002", producto: "Mango Kent", kg: 40, precio: 0.9, precioNormal: 1.8, destino: "venta", estado: "vendido", comprador: COMPRADOR, dias: 2, propio: true, puesto: "Puesto 214", vendedor: "Walther", fecha: ahora - 26 * H },
     ],
@@ -490,7 +488,6 @@ function semilla() {
       { olla: "Comedor San Martín", distrito: "El Agustino", icono: "🍛", producto: "Zapallo y Verduras", kg: 24, platos: 96, fecha: ahora - 7 * H },
     ],
     movimientos: [
-      { tipo: "bono", texto: "Tu 10% de la ganancia del compost (50 kg de Tomate picado recogidos en tu puesto)", monto: 0.75, fecha: ahora - 3 * H },
       { tipo: "comision", texto: "Comisión 3% de ReCosecha por la venta de Mango Kent", monto: -1.08, fecha: ahora - 25 * H },
       { tipo: "venta", texto: "Venta de Mango Kent (40 kg) a Juguería Doña Rosa", monto: 36, fecha: ahora - 25 * H },
     ],
@@ -550,7 +547,7 @@ function donar(lote, tras2pm) {
 let rol = "comerciante";
 const tab = { comerciante: "publicar", comprador: "comprar" };
 const TABS = {
-  comerciante: [["publicar", "📷", "Publicar Lote"], ["impacto", "📊", "Mi Impacto y SUNAT"], ["saldo", "💳", "Mi Saldo y Premios"]],
+  comerciante: [["publicar", "📷", "Publicar Lote"], ["impacto", "📊", "Mi Impacto y SUNAT"], ["saldo", "💳", "Mi Saldo"]],
   comprador: [["comprar", "🛒", "Comprar Lotes"], ["ollas", "🍲", "Ollas Ayudadas"]],
 };
 function irA(r, t) {
@@ -633,7 +630,7 @@ document.querySelectorAll(".ej").forEach((b) => b.addEventListener("click", () =
 const INFO_DESTINO = {
   venta: { t: "🟢 Venta en Marketplace (Se ofrece hasta las 2:00 p. m.)", tag: "Catálogo", cls: "b-verde", p: "Se ofrece a juguerías y restaurantes hasta las 2:00 p. m. Si no se vende, lo recogemos gratis en tu puesto para llevarlo a una Olla Común." },
   donacion: { t: "🟡 Donación a Olla Común (recojo gratis)", tag: "Ollas + SUNAT", cls: "b-amb", p: "Lo recogemos en tu puesto y lo entregamos hoy a una olla común. Se suma a la constancia de tus donaciones." },
-  compost: { t: "🌱 Compost / Valorización", tag: "Ganas 10%", cls: "b-teal", p: "No apto para consumo. Lo recogemos gratis en tu puesto y lo convertimos en compost. Cuando ese compost se vende, tú ganas el 10% de la ganancia que genere." },
+  compost: { t: "🌱 Compost / Valorización", tag: "Recojo gratis", cls: "b-teal", p: "No apto para consumo. Si lo deseas y decides darlo para compost, con mucho gusto iremos a recogerlo a tu puesto del mercado, sin ningún costo para ti." },
 };
 const SUGERENCIA = { venta: "vender", donacion: "donar", compost: "compost" };
 
@@ -687,13 +684,13 @@ function detallePrecioIA(r) {
   return `<br>💰 <b>Precio sugerido: ${money(sug)}/kg</b>${dcto ? ` (${dcto}% menos que el precio normal de ${money(ref)}/kg)` : ""}. Rango razonable: ${money(r.precio_min_kg || sug)} – ${money(r.precio_max_kg || sug)}/kg. ${esc(r.motivo_precio || "")}${cambio ? ` <b>Tú lo cambiaste a ${money(actual)}/kg.</b>` : ""}`;
 }
 
-// Caja de ganancia del compost
+// Mensaje de recojo gratuito para compost
 function bloqueExtra(r) {
   const kg = parseFloat($("f-kg").value) || 0;
   if (formDestino === "compost") {
-    return `<div class="compost-10">♻️ <b>Tu merma también te paga.</b> Ganarás el <b>10% de la ganancia</b> que genere el compost de este lote:
-      <b class="big">+ ${money(kg * BONO_COMPOST_KG)}</b>
-      <span style="font-size:11.5px;color:var(--gris)">Cálculo: ${kgf(kg)} × S/ ${GANANCIA_COMPOST_KG.toFixed(2)} de ganancia por kg × 10%. Se abona en tu saldo y lo puedes retirar.</span></div>`;
+    return `<div class="compost-info">♻️ <b>¡Gracias por pensar en el planeta!</b>
+      <b class="big">Recogeremos ${kgf(kg)} en tu puesto</b>
+      <span style="font-size:11.5px;color:var(--gris)">Si lo deseas y decides dar tus frutas o verduras para compost, nuestro equipo con mucho gusto irá a recogerlas a tu puesto del mercado. El recojo es gratuito y no tienes que moverte.</span></div>`;
   }
   return "";
 }
@@ -710,7 +707,7 @@ function actualizarFormulario() {
   } else if (formDestino === "donacion") {
     $("cobro").innerHTML = `Recogemos gratis en tu puesto y lo llevamos a una olla común.<br>Aprox. <strong>${Math.round(kg * PLATOS_POR_KG)} platos</strong> · Ahorro SUNAT estimado: ${money(kg * PRECIO_REF_KG * TASA_IR)} (simulado).`;
   } else {
-    $("cobro").innerHTML = `Recogemos gratis tu merma para compost.<br>Tu 10% de la ganancia del compost: <strong>+${money(kg * BONO_COMPOST_KG)}</strong> en tu saldo.`;
+    $("cobro").innerHTML = `🌱 <strong>Recojo gratuito en tu puesto.</strong><br>Con mucho gusto iremos a recoger tus ${kgf(kg)} para convertirlos en compost. No se cobra nada ni se suma dinero a tu saldo.`;
   }
   pintarRecomendacion();
 }
@@ -743,11 +740,9 @@ $("publicar").addEventListener("click", () => {
     const o = donar(lote);
     toast(`💛 ${kgf(kg)} de ${producto} irán a ${o.n}. ¡Gracias!`);
   } else {
-    const bono = +(kg * BONO_COMPOST_KG).toFixed(2);
-    Object.assign(lote, { estado: "recogido", bono });
+    Object.assign(lote, { estado: "recogido" });
     st.lotes.unshift(lote);
-    st.movimientos.unshift({ tipo: "bono", texto: `Tu 10% de la ganancia del compost (${kgf(kg)} de ${producto} recogidos en tu puesto)`, monto: bono, fecha: Date.now() });
-    toast(`🌱 Recojo programado. Tu 10% del compost: +${money(bono)} en tu saldo.`);
+    toast(`🌱 ¡Gracias! Con mucho gusto iremos a recoger ${kgf(kg)} de ${producto} a tu puesto para compost.`);
   }
   guardar(); limpiarPublicar(); irA("comerciante", "impacto");
 });
@@ -772,13 +767,13 @@ function badgeLote(l) {
   if (l.estado === "disponible") return `<span class="badge b-verde">MARKETPLACE</span>`;
   if (l.estado === "vendido") return `<span class="badge b-azul">VENDIDO</span>`;
   if (l.estado === "donado") return `<span class="badge b-amb">OLLAS + SUNAT</span>`;
-  return `<span class="badge b-teal">BONO DESECHOS</span>`;
+  return `<span class="badge b-teal">COMPOST</span>`;
 }
 function detalleLote(l) {
   if (l.estado === "disponible") return `Disponible hasta las 2:00 p. m. • ${money(l.precio)}/kg`;
   if (l.estado === "vendido") return `✓ Vendido a ${esc(l.comprador)} • ${money(montoLote(l))} (recibiste ${money(montoLote(l) * (1 - COMISION))})`;
   if (l.estado === "donado") return `✓ Recogido gratis y entregado a ${esc(l.olla)}${l.tras2pm ? " (no se vendió antes de las 2:00 p. m.)" : ""}`;
-  return `🌱 Recogido gratis en puesto • Tu 10% del compost: +${money(l.bono)}`;
+  return `🌱 Recojo gratis en tu puesto para compost`;
 }
 function renderImpacto() {
   const i = impacto();
@@ -809,16 +804,16 @@ $("ver-constancia").addEventListener("click", () => {
 
 $("csv").addEventListener("click", () => {
   const nom = { disponible: "En Marketplace", vendido: "Vendido", donado: "Donado", recogido: "Compost" };
-  const filas = [["ID", "Fecha", "Producto", "Kg", "Estado", "Precio sugerido IA (S/ kg)", "Precio oferta (S/ kg)", "Monto venta (S/)", "Neto tras 3% (S/)", "Receptor / Comprador", "10% compost (S/)", "Confianza IA"]];
-  mios().forEach((l) => filas.push([l.id, new Date(l.fecha).toLocaleString("es-PE"), l.producto, l.kg, nom[l.estado], l.precioIA ? Number(l.precioIA).toFixed(2) : "", l.precio ? l.precio.toFixed(2) : "", l.estado === "vendido" ? montoLote(l).toFixed(2) : "", l.estado === "vendido" ? (montoLote(l) * (1 - COMISION)).toFixed(2) : "", l.comprador || l.olla || "", l.bono ? l.bono.toFixed(2) : "", l.confianza || ""]));
-  const csv = "﻿" + filas.map((f) => f.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const filas = [["ID", "Fecha", "Producto", "Kg", "Estado", "Precio sugerido IA (S/ kg)", "Precio oferta (S/ kg)", "Monto venta (S/)", "Neto tras 3% (S/)", "Receptor / Comprador", "Confianza IA"]];
+  mios().forEach((l) => filas.push([l.id, new Date(l.fecha).toLocaleString("es-PE"), l.producto, l.kg, nom[l.estado], l.precioIA ? Number(l.precioIA).toFixed(2) : "", l.precio ? l.precio.toFixed(2) : "", l.estado === "vendido" ? montoLote(l).toFixed(2) : "", l.estado === "vendido" ? (montoLote(l) * (1 - COMISION)).toFixed(2) : "", l.comprador || l.olla || "", l.confianza || ""]));
+  const csv = "\uFEFF" + filas.map((f) => f.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   a.download = "recosecha_lotes.csv"; a.click();
 });
 
-/* ================== MI SALDO Y PREMIOS ================== */
-const ICONO_MOV = { venta: "💰", comision: "🛒", bono: "🌱", retiro: "🏦" };
+/* ================== MI SALDO ================== */
+const ICONO_MOV = { venta: "💰", comision: "🛒", retiro: "🏦" };
 const sumaTipo = (t) => st.movimientos.filter((m) => m.tipo === t).reduce((a, m) => a + m.monto, 0);
 const ICONO_CUENTA = { banco: "🏦", yape: "Y", plin: "P", tarjeta: "💳" };
 const PLAZO = { banco: "hasta 24 horas hábiles (transferencia interbancaria)", yape: "al instante", plin: "al instante", tarjeta: "de 1 a 2 días hábiles" };
@@ -826,7 +821,7 @@ const PLAZO = { banco: "hasta 24 horas hábiles (transferencia interbancaria)", 
 function renderSaldo() {
   $("saldo-grande").textContent = money(saldo());
   $("r-ventas-netas").textContent = money(sumaTipo("venta") + sumaTipo("comision"));
-  $("r-compost").textContent = money(sumaTipo("bono"));
+  $("r-compost").textContent = kgf(mios().filter((l) => l.estado === "recogido").reduce((a, l) => a + l.kg, 0));
   $("r-retirado").textContent = money(Math.abs(sumaTipo("retiro")));
   $("n-cuentas").textContent = st.cuentas.length + (st.cuentas.length === 1 ? " cuenta" : " cuentas");
   $("cuentas").innerHTML = st.cuentas.length ? st.cuentas.map((c) => `<div class="cuenta">
@@ -1053,3 +1048,4 @@ function renderTodo() {
 irA("comerciante", "publicar");
 </script>
 </body>
+</html>
